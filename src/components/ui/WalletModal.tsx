@@ -126,15 +126,19 @@ const WalletModal = () => {
           </div>
 
           <div className="flex items-center justify-end gap-3 pt-2">
-            <Button variant="dark" onClick={() => dispatch(closeModal())}>
+            <Button
+              variant="dark"
+              onClick={() => dispatch(closeModal())}
+              className="!h-11 !px-5 !text-sm min-w-[128px]"
+            >
               Done
             </Button>
             <button
               type="button"
               onClick={handleDisconnect}
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-sm font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 h-11 px-5 min-w-[128px] rounded-[10px] border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 font-poppins text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
             >
-              <LogOut className="w-4 h-4" aria-hidden="true" />
+              <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
               Disconnect
             </button>
           </div>

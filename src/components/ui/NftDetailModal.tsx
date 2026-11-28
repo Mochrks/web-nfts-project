@@ -244,7 +244,7 @@ const NftDetailContent = ({ nft, isLiked }: NftDetailContentProps) => {
             })}
           </div>
 
-          <div className="flex flex-col xs:flex-row gap-2.5">
+          <div className="flex flex-col xs:flex-row items-stretch gap-2.5">
             <input
               id="bid-input"
               type="number"
@@ -255,7 +255,7 @@ const NftDetailContent = ({ nft, isLiked }: NftDetailContentProps) => {
                 setBidAmount(e.target.value);
                 if (error) setError("");
               }}
-              className="flex-1 min-w-0 rounded-xl bg-[#08030A]/85 border border-white/20 px-4 py-3 text-sm font-medium text-white placeholder:text-white/40 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30"
+              className="flex-1 min-w-0 h-12 rounded-xl bg-[#08030A]/85 border border-white/20 px-4 text-sm font-medium text-white placeholder:text-white/40 focus:outline-none focus:border-secondary focus:ring-2 focus:ring-secondary/30"
               placeholder="Enter ETH amount"
               required
             />
@@ -263,7 +263,7 @@ const NftDetailContent = ({ nft, isLiked }: NftDetailContentProps) => {
               <Button
                 type="submit"
                 variant="gradient"
-                className="!py-3 !px-6 !text-sm gap-2 shrink-0 hover:shadow-[0_0_24px_rgba(198,32,166,0.5)]"
+                className="!h-12 !px-6 !text-sm shrink-0 hover:shadow-[0_0_24px_rgba(198,32,166,0.5)]"
               >
                 <Gavel className="w-4 h-4" aria-hidden="true" />
                 Place Bid
@@ -272,7 +272,7 @@ const NftDetailContent = ({ nft, isLiked }: NftDetailContentProps) => {
               <Button
                 type="button"
                 variant="gradient"
-                className="!py-3 !px-6 !text-sm gap-2 shrink-0 hover:shadow-[0_0_24px_rgba(198,32,166,0.5)]"
+                className="!h-12 !px-6 !text-sm shrink-0 hover:shadow-[0_0_24px_rgba(198,32,166,0.5)]"
                 onClick={() => dispatch(openModal({ modal: "wallet" }))}
               >
                 <Wallet className="w-4 h-4" aria-hidden="true" />

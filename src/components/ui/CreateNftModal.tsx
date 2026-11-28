@@ -220,15 +220,15 @@ const CreateNftModal = () => {
             {!wallet.isConnected && "(auto-connects demo wallet)"}
           </p>
 
-          <div className="flex items-center gap-2 justify-end">
+          <div className="flex items-center gap-3 justify-end">
             <Button
               variant="dark"
               onClick={() => dispatch(closeModal())}
-              className="!py-2.5 !px-4 !text-sm"
+              className="!h-11 !px-5 !text-sm min-w-[124px]"
             >
               Cancel
             </Button>
-            <Button type="submit" variant="gradient" className="!py-2.5 !px-5 !text-sm gap-2">
+            <Button type="submit" variant="gradient" className="!h-11 !px-5 !text-sm min-w-[124px]">
               <Sparkles className="w-4 h-4" aria-hidden="true" />
               Mint NFT
             </Button>

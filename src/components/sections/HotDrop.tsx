@@ -61,6 +61,7 @@ const HotDrop = () => {
               variant="dark"
               active={activeCategory === tab.id}
               onClick={() => dispatch(setCategory(tab.id))}
+              className="!h-11 min-w-[116px] !px-5 !text-sm sm:!text-[15px]"
             >
               {tab.label}
             </Button>

@@ -54,7 +54,7 @@ const Button = ({
     return (
       <button
         type={type}
-        className={`inline-flex items-center justify-center gap-2 rounded-[10px] px-4 py-2 text-sm font-poppins font-medium text-white bg-[#C620A6] hover:bg-[#d82cb7] shadow-[0_4px_16px_rgba(198,32,166,0.35)] cursor-pointer transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C75AF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08030A] whitespace-nowrap ${className}`}
+        className={`inline-flex items-center justify-center gap-2 h-10 rounded-[10px] px-4 text-sm font-poppins font-medium text-white bg-[#C620A6] hover:bg-[#d82cb7] border border-transparent shadow-[0_4px_16px_rgba(198,32,166,0.35)] cursor-pointer transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C75AF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08030A] whitespace-nowrap ${className}`}
         {...props}
       >
         {connected ? (
@@ -71,10 +71,10 @@ const Button = ({
     return (
       <button
         type={type}
-        className={`inline-flex items-center justify-center py-3 px-6 font-poppins font-medium text-[15px] sm:text-[17px] text-white bg-black-gradient-2 rounded-[10px] border cursor-pointer transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C75AF6] ${
+        className={`inline-flex items-center justify-center gap-2 h-12 px-6 font-poppins font-medium text-[15px] text-white bg-black-gradient-2 rounded-[10px] border cursor-pointer transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C75AF6] whitespace-nowrap ${
           active
             ? "border-[#C620A6] shadow-[0_0_20px_rgba(198,32,166,0.45)] text-white"
-            : "border-white/10 hover:border-[#C620A6]/60 text-dimWhite hover:text-white"
+            : "border-white/15 hover:border-[#C620A6]/60 text-dimWhite hover:text-white"
         } ${className}`}
         {...props}
       >
@@ -86,7 +86,7 @@ const Button = ({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center py-3.5 px-6 font-poppins font-medium text-[16px] sm:text-[18px] text-white hero-gradient rounded-[10px] hover:brightness-110 shadow-[0_6px_24px_rgba(165,9,255,0.28)] cursor-pointer transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C75AF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08030A] disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
+      className={`inline-flex items-center justify-center gap-2 h-12 px-6 font-poppins font-medium text-[15px] text-white hero-gradient border border-transparent rounded-[10px] hover:brightness-110 shadow-[0_6px_24px_rgba(165,9,255,0.28)] cursor-pointer transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C75AF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08030A] disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${className}`}
       {...props}
     >
       {children}

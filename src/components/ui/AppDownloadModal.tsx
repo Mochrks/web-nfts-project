@@ -60,11 +60,15 @@ const AppDownloadModal = () => {
           <Button
             variant="dark"
             onClick={() => dispatch(closeModal())}
-            className="!py-2.5 !px-4 !text-sm"
+            className="!h-11 !px-5 !text-sm min-w-[124px]"
           >
             Close
           </Button>
-          <Button variant="gradient" onClick={handleInstall} className="!py-2.5 !px-5 !text-sm">
+          <Button
+            variant="gradient"
+            onClick={handleInstall}
+            className="!h-11 !px-5 !text-sm min-w-[152px]"
+          >
             Get on {storeName}
           </Button>
         </div>
