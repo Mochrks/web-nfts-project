@@ -20,39 +20,55 @@ const Hero = () => {
       id="home"
       className="relative flex md:flex-row flex-col items-center sm:py-6 py-8 gap-8 md:gap-4"
     >
-      {/* Left Hero Visual */}
+      {/* Background Ambient Gradients & Geometric Accents — strictly behind all content (z-0) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        <div className="absolute w-[42%] h-[65%] rounded-full white__gradient bottom-20 right-0 opacity-60" />
+        <div className="absolute w-[28%] h-[36%] left-[44%] top-[24%] rounded-full gradient-02-2 opacity-75" />
+        <div className="absolute w-[26%] h-[34%] left-[26%] top-[36%] rounded-full gradient-06 opacity-75" />
+        <div className="absolute w-[48%] h-[85%] left-0 bottom-10 ungu__gradient opacity-80" />
+        <div className="absolute border-l border-gray-300 h-[140%] left-[42%] top-0 opacity-5" />
+        <div className="absolute border-l border-gray-300 h-[140%] right-[4%] top-0 opacity-5" />
+        <div className="absolute border-l border-gray-300 h-[140%] right-[28%] top-0 opacity-5" />
+        <div className="hidden md:block absolute border border-gray-300 w-[34%] h-[58%] rounded-full bottom-0 left-[2%] opacity-5" />
+        <div className="hidden md:block absolute border border-gray-300 w-[34%] h-[58%] rounded-full bottom-12 -left-[6%] opacity-5" />
+      </div>
+
+      {/* Left Hero Visual (above background gradients: z-20) */}
       <motion.div
         variants={staggerContainer(0.1, 0.1)}
         initial="hidden"
         whileInView="show"
         viewport={viewportConfig}
-        className={`flex-1 ${styles.flexCenter} xl:px-0 sm:px-10 px-4 relative z-10`}
+        className={`flex-1 ${styles.flexCenter} xl:px-0 sm:px-10 px-4 relative z-20`}
       >
         <motion.img
           variants={fadeIn("right", "tween", 0.15, 0.75)}
           src={mobileContent}
           alt="Featured Mochrks NFT mobile marketplace artwork showcase"
           fetchPriority="high"
-          className="w-full max-w-[540px] h-auto object-contain relative z-10"
+          className="w-full max-w-[540px] h-auto object-contain relative z-20"
         />
       </motion.div>
 
-      {/* Right Hero Content */}
+      {/* Right Hero Content (strictly above background gradients: z-20) */}
       <motion.div
         variants={staggerContainer(0.1, 0.1)}
         initial="hidden"
         whileInView="show"
         viewport={viewportConfig}
-        className="flex-1 flex flex-col justify-center items-start relative z-10 sm:px-10 md:px-4 px-6"
+        className="flex-1 flex flex-col justify-center items-start relative z-20 sm:px-10 md:px-4 px-6"
       >
-        <motion.div variants={textVariant(0.15)} className="w-full">
+        <motion.div variants={textVariant(0.15)} className="w-full relative z-20">
           <h1 className="font-poppins font-semibold ss:text-[56px] sm:text-[60px] text-[38px] text-white ss:leading-[72px] leading-[48px]">
             Discover, Collect <br className="sm:block hidden" />{" "}
             <span className="text-white">And Sell Numerous Amazing NFTs.</span>
           </h1>
         </motion.div>
 
-        <motion.div variants={textVariant(0.25)} className="w-full max-w-[640px] mt-5">
+        <motion.div
+          variants={textVariant(0.25)}
+          className="w-full max-w-[640px] mt-5 relative z-20"
+        >
           <p className={`${styles.paragraph} text-left sm:text-justify`}>
             Welcome to our marketplace for NFTs, a platform that allows you to buy, sell, and
             collect unique and exclusive NFTs. With decentralized blockchain technology, you can
@@ -60,7 +76,7 @@ const Hero = () => {
           </p>
 
           {/* Primary CTAs */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-8">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-8 relative z-20">
             <Button variant="explore" onClick={handleExploreClick}>
               Explore Now
             </Button>
@@ -70,12 +86,12 @@ const Hero = () => {
           </div>
 
           {/* Live Stats */}
-          <div className="mt-10">
+          <div className="mt-10 relative z-20">
             <Stats />
           </div>
 
           {/* Ecosystem Partner Badges */}
-          <div className="flex flex-row items-center justify-start sm:justify-end gap-5 mt-4 opacity-90">
+          <div className="flex flex-row items-center justify-start sm:justify-end gap-5 mt-4 relative z-20">
             <img
               src={b}
               alt="Blockchain partner badge"
@@ -99,44 +115,6 @@ const Hero = () => {
             />
           </div>
         </motion.div>
-
-        {/* Ambient Gradients & Geometric Background Accents */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute z-0 w-[70%] h-[70%] rounded-full white__gradient bottom-32 right-0"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute z-0 w-[30%] h-[30%] -left-[4%] rounded-full gradient-02-2"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute z-0 w-[30%] h-[30%] -left-[40%] rounded-full gradient-06"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute z-0 w-[110%] h-[120%] -left-[120%] ungu__gradient bottom-20"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute z-0 border-l border-gray-300 h-[180%] -left-[16%] opacity-5"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute z-0 border-l border-gray-300 h-[180%] -right-[6%] opacity-5"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute z-0 border-l border-gray-300 h-[180%] right-[50%] opacity-5"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden md:block absolute z-0 border border-gray-300 w-[75%] h-[60%] rounded-full mt-[90%] -left-[95%] opacity-5"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden md:block absolute z-0 border border-gray-300 w-[75%] h-[60%] rounded-full mt-[65%] -left-[120%] opacity-5"
-        />
       </motion.div>
     </section>
   );
