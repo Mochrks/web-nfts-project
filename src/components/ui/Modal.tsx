@@ -16,7 +16,7 @@ const Modal = ({
   onClose,
   title,
   subtitle,
-  maxWidthClass = "max-w-lg",
+  maxWidthClass = "max-w-xl",
   children,
 }: ModalProps) => {
   useEffect(() => {
@@ -52,34 +52,56 @@ const Modal = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-md"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            initial={{ opacity: 0, scale: 0.93, y: 22 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className={`relative z-10 w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto rounded-[20px] glassmorphism border border-white/15 p-6 sm:p-7 text-white`}
+            transition={{ type: "spring", stiffness: 290, damping: 26 }}
+            className={`relative z-10 w-full ${maxWidthClass} max-h-[92vh] flex flex-col overflow-hidden rounded-3xl bg-[#0f081a]/95 backdrop-blur-xl border border-[#C620A6]/35 shadow-[0_28px_90px_rgba(198,32,166,0.28)] text-white`}
           >
-            <div className="flex items-start justify-between gap-4 mb-5">
-              <div>
-                <h3 id="modal-heading" className="font-poppins font-semibold text-xl text-white">
+            {/* Top vibrant neon gradient hairline */}
+            <div
+              aria-hidden="true"
+              className="h-[2px] w-full shrink-0 bg-gradient-to-r from-[#C620A6] via-[#00f6ff] to-[#a509ff]"
+            />
+
+            {/* Clipped ambient glow layer (prevents any horizontal scrollbar) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
+            >
+              <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-[#C620A6]/20 blur-[90px]" />
+              <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#00f6ff]/15 blur-[90px]" />
+            </div>
+
+            {/* Header */}
+            <div className="relative z-10 flex items-start justify-between gap-4 px-6 sm:px-8 pt-6 pb-5 border-b border-white/10 shrink-0">
+              <div className="min-w-0">
+                <h3
+                  id="modal-heading"
+                  className="font-poppins font-bold text-2xl sm:text-[26px] leading-tight text-white truncate"
+                >
                   {title}
                 </h3>
-                {subtitle && <p className="text-sm text-dimWhite mt-1">{subtitle}</p>}
+                {subtitle && <p className="text-sm text-dimWhite mt-1 truncate">{subtitle}</p>}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="p-2 rounded-lg text-dimWhite hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C75AF6]"
+                className="shrink-0 w-10 h-10 rounded-full flex items-center justify-center bg-white/[0.08] border border-white/15 text-white/80 hover:text-white hover:bg-[#C620A6]/25 hover:border-[#C620A6]/60 hover:rotate-90 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C75AF6] cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
 
-            {children}
+            {/* Scrollable Body (strictly overflow-x-hidden) */}
+            <div className="relative z-10 overflow-y-auto overflow-x-hidden px-6 sm:px-8 py-6 sm:py-7">
+              {children}
+            </div>
           </motion.div>
         </div>
       )}
