@@ -4,6 +4,7 @@ import { useAppDispatch } from "../../store/hooks";
 import { openModal } from "../../store/slices/uiSlice";
 import styles from "../../styles/style";
 import { fadeIn, staggerContainer, textVariant, viewportConfig } from "../../utils/motion";
+import { scrollToSection } from "../../utils/smoothScroll";
 import Button from "../ui/Button";
 import Stats from "./Stats";
 
@@ -11,8 +12,7 @@ const Hero = () => {
   const dispatch = useAppDispatch();
 
   const handleExploreClick = () => {
-    const marketSection = document.getElementById("market");
-    marketSection?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection("market");
   };
 
   return (
